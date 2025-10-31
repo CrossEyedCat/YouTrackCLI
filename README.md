@@ -1,172 +1,194 @@
 # YouTrack CLI
 
-CLI-инструмент на Rust для взаимодействия с YouTrack API. Позволяет управлять issues, проектами и получать информацию о пользователе прямо из командной строки.
+A powerful command-line tool built with Rust for interacting with the YouTrack API. Manage issues, projects, and retrieve user information directly from your terminal.
 
-## Установка
+## Features
 
-### Требования
+- 🔧 **Easy Configuration** - Simple setup with config file or environment variables
+- 📋 **Issue Management** - Create, read, update, and search issues
+- 📁 **Project Management** - List and retrieve project information
+- 👤 **User Information** - Get details about the current authenticated user
+- 🚀 **Fast & Reliable** - Built with Rust for performance and reliability
 
-- Rust 1.70 или выше
-- Cargo (обычно устанавливается вместе с Rust)
+## Installation
 
-### Сборка
+### Requirements
+
+- Rust 1.70 or higher
+- Cargo (usually installed with Rust)
+
+### Build from Source
 
 ```bash
 cargo build --release
 ```
 
-После сборки исполняемый файл будет находиться в `target/release/youtrack.exe` (Windows) или `target/release/youtrack` (Linux/macOS).
+After building, the executable will be located at:
+- **Windows**: `target/release/youtrack.exe`
+- **Linux/macOS**: `target/release/youtrack`
 
-### Установка в систему
+### Install System-Wide
 
 ```bash
 cargo install --path .
 ```
 
-## Конфигурация
+This will install `youtrack` globally on your system.
 
-Перед использованием необходимо настроить подключение к YouTrack:
+## Configuration
+
+Before using the CLI, you need to configure your YouTrack connection:
 
 ```bash
-# Настроить URL и токен
+# Set URL and token together
 youtrack config --url https://your-youtrack-instance.com --token YOUR_TOKEN
 
-# Или настроить по отдельности
+# Or set them separately
 youtrack config --url https://your-youtrack-instance.com
 youtrack config --token YOUR_TOKEN
 ```
 
-Конфигурация сохраняется в файл конфигурации:
-- Windows: `%APPDATA%\youtrack-cli\config.toml`
-- Linux/macOS: `~/.config/youtrack-cli/config.toml`
+The configuration is saved to:
+- **Windows**: `%APPDATA%\youtrack-cli\config.toml`
+- **Linux/macOS**: `~/.config/youtrack-cli/config.toml`
 
-### Альтернативные способы настройки
+### Alternative Configuration Methods
 
-Вы также можете использовать переменные окружения:
+#### Environment Variables
+
+You can also use environment variables:
 
 ```bash
 export YOUTRACK_URL=https://your-youtrack-instance.com
 export YOUTRACK_TOKEN=YOUR_TOKEN
 ```
 
-Или передавать параметры напрямую в команды:
+#### Inline Parameters
+
+Or pass parameters directly to commands:
 
 ```bash
 youtrack --url https://your-youtrack-instance.com --token YOUR_TOKEN me
 ```
 
-## Использование
+## Usage
 
-### Команды
+### Commands Overview
 
-#### Конфигурация
+#### Configuration
 
 ```bash
-# Просмотр текущей конфигурации
+# View current configuration
 youtrack config
 
-# Настройка URL
+# Set YouTrack URL
 youtrack config --url https://your-youtrack-instance.com
 
-# Настройка токена
+# Set access token
 youtrack config --token YOUR_TOKEN
 ```
 
-#### Информация о пользователе
+#### User Information
 
 ```bash
-# Получить информацию о текущем пользователе
+# Get information about the current authenticated user
 youtrack me
 ```
 
-#### Работа с Issues
+#### Working with Issues
 
 ```bash
-# Получить issue по ID
+# Get an issue by ID
 youtrack issue get PROJ-123
 
-# Создать новую issue
-youtrack issue create --project PROJ --summary "Новая задача" --description "Описание задачи"
+# Create a new issue
+youtrack issue create --project PROJ --summary "New task" --description "Task description"
 
-# Поиск issues
+# Search for issues
 youtrack issue search "State: Unresolved" --limit 10
 
-# Обновить issue
-youtrack issue update PROJ-123 --summary "Обновленный заголовок" --description "Новое описание"
+# Update an issue
+youtrack issue update PROJ-123 --summary "Updated title" --description "New description"
 ```
 
-#### Работа с проектами
+#### Working with Projects
 
 ```bash
-# Список всех проектов
+# List all projects
 youtrack project list
 
-# Получить информацию о проекте
+# Get project information
 youtrack project get PROJ
 ```
 
-## Получение токена доступа
+## Obtaining an Access Token
 
-1. Откройте ваш YouTrack instance
-2. Перейдите в Settings → Users → Personal Tokens
-3. Создайте новый токен
-4. Скопируйте токен и используйте его при настройке CLI
+To use the CLI, you'll need a YouTrack personal access token:
 
-## Примеры использования
+1. Open your YouTrack instance
+2. Navigate to **Settings → Users → Personal Tokens**
+3. Create a new token
+4. Copy the token and use it when configuring the CLI
 
-### Создание issue из командной строки
+> **Note**: Keep your token secure and never commit it to version control.
+
+## Usage Examples
+
+### Creating an Issue from the Command Line
 
 ```bash
-youtrack issue create --project TEST --summary "Bug: проблема с формой" --description "Описание проблемы..."
+youtrack issue create --project TEST --summary "Bug: form issue" --description "Description of the problem..."
 ```
 
-### Поиск незавершенных задач
+### Searching for Unresolved Tasks
 
 ```bash
 youtrack issue search "State: Unresolved Assignee: me" --limit 20
 ```
 
-### Получение информации о конкретной задаче
+### Getting Information About a Specific Issue
 
 ```bash
 youtrack issue get TEST-42
 ```
 
-## Разработка
+## Development
 
-### Запуск в режиме разработки
+### Running in Development Mode
 
 ```bash
 cargo run -- issue get PROJ-123
 ```
 
-### Запуск тестов
+### Running Tests
 
 ```bash
 cargo test
 ```
 
-### Проверка кода
+### Code Quality
 
 ```bash
+# Lint the code
 cargo clippy
+
+# Format the code
 cargo fmt
 ```
 
-## Структура проекта
+## Project Structure
 
 ```
 youtrack-cli/
 ├── src/
-│   ├── main.rs      # Главный файл и CLI интерфейс
-│   ├── api.rs       # Клиент для работы с YouTrack API
-│   ├── config.rs    # Управление конфигурацией
-│   └── cli.rs       # Обработка CLI команд
-├── Cargo.toml       # Зависимости и метаданные проекта
-└── README.md        # Документация
+│   ├── main.rs      # Main entry point and CLI interface
+│   ├── api.rs       # YouTrack API client
+│   ├── config.rs    # Configuration management
+│   └── cli.rs       # CLI command handlers
+├── Cargo.toml       # Project dependencies and metadata
+└── README.md        # This file
 ```
 
-## Лицензия
+## License
 
 MIT
-
